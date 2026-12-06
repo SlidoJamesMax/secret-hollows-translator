@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>0x001F // SECRET HOLLOWS TERMINAL (Vol. IV–V)</title>
+<style>
+  body { margin: 0; background: #0a0906; color: #f3e8c8; font-family: 'Segoe UI', sans-serif; padding: 20px; display: flex; justify-content: center; }
+  .box { width: 100%; max-width: 880px; background: #14120c; border: 1px solid #4a3f1d; border-radius: 12px; padding: 24px; box-shadow: 0 0 35px rgba(255, 193, 7, 0.12); }
+  .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 6px; }
+  h1 { margin: 0; color: #ffca28; font-size: 1.4rem; letter-spacing: 1px; }
+  .badge { border: 1px solid #ffca28; color: #ffca28; padding: 4px 12px; border-radius: 99px; font-size: 0.75rem; font-weight: bold; }
+  p { margin: 0 0 20px; color: #9e916f; font-size: 0.9rem; }
+  .row { display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+  select, textarea { width: 100%; background: #0a0906; color: #fff8e1; border: 1px solid #4a3f1d; border-radius: 8px; padding: 11px; font-size: 1rem; outline: none; }
+  select:focus, textarea:focus { border-color: #ffca28; }
+  textarea { min-height: 115px; font-family: 'Consolas', monospace; margin-bottom: 14px; }
+  button { background: #ffca28; color: #0a0906; border: none; padding: 11px 22px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.95rem; }
+  button.sec { background: #1f1b11; color: #f3e8c8; border: 1px solid #4a3f1d; }
+  button.sec:hover { border-color: #ffca28; }
+  .foot { margin-top: 16px; font-size: 0.8rem; color: #9e916f; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="top">
+    <h1>0x001F // SECRET HOLLOWS TERMINAL</h1>
+    <span class="badge">VOL IV–V • PROTOCOLS #31–#50</span>
+  </div>
+  <p>Закрытый шифратор и дешифратор «Закулисья» (Backrooms) и «Бездны» (The Abyss)</p>
+
+  <div class="row">
+    <select id="sel">
+      <optgroup label="ТОМ IV — BACKROOMS / Закулисье (№31 – №40)">
+        <option value="31">№31 (0x001F). LEVEL-0 — Разрыв кода пополам + 00A0</option>
+        <option value="32">№32 (0x0020). CORRIDOR — Тройное эхо Буква — Эхо(+5) — Буква</option>
+        <option value="33">№33 (0x0021). GLITCH — Диакритическое зачёркивание 0336</option>
+        <option value="34">№34 (0x0022). ENTITY — Пиктограммы сущности (префикс 26)</option>
+        <option value="35">№35 (0x0023). LOOP — Петля времени (сдвиг = длина слова)</option>
+        <option value="36">№36 (0x0024). STAIRS — Бесконечная лестница (04 → 05 → 06)</option>
+        <option value="37">№37 (0x0025). EXIT — Ложная дверь 25A0 (■) ... 25A1 (□)</option>
+        <option value="38">№38 (0x0026). PIXEL — Битый пиксель (?) + ключ в конце</option>
+        <option value="39">№39 (0x0027). WARP — Искажение: обмен префиксами + REV</option>
+        <option value="40">№40 (0x0028). VOID — Финал Закулисья (ENTITY → FLIP → MASK)</option>
+      </optgroup>
+      <optgroup label="ТОМ V — THE ABYSS / Бездна (№41 – №50)">
+        <option value="41">№41 (0x0029). DUMP — Дамп памяти (0x10:041A / 0x20:041E)</option>
+        <option value="42">№42 (0x002A). SONAR — Встречная волна (нечётные / чётные REV)</option>
+        <option value="43">№43 (0x002B). PRESSURE — Батискаф (3 знака + счётчик цифр)</option>
+        <option value="44">№44 (0x002C). BLIND — Невидимые коды 200C внутри пробелов</option>
+        <option value="45">№45 (0x002D). TRENCH — Впадина WORDREV //0000// Сдвиг +2</option>
+        <option value="46">№46 (0x002E). CRASH — Аварийный лог ERR_0xXX_XX</option>
+        <option value="47">№47 (0x002F). PHANTOM-B — Фантомный байт (перестановка 1↔3 + копия 2)</option>
+        <option value="48">№48 (0x0030). SHIFT-PLATE — Сдвиг всей ленты на 1 знак влево</option>
+        <option value="49">№49 (0x0031). BINAURAL — Двойная глубина [Код-1]:[Код+1]</option>
+        <option value="50">№50 (0x0032). LEVIATHAN — Финал Бездны (PRESSURE → SHIFT → CRASH)</option>
+      </optgroup>
+    </select>
+  </div>
+
+  <textarea id="inp" placeholder="Введите слово для шифрования или код из сектора 0x001F – 0x0032..."></textarea>
+
+  <div class="row">
+    <button type="button" onclick="runApp('enc')">Зашифровать</button>
+    <button type="button" onclick="runApp('dec')">Расшифровать</button>
+    <button type="button" class="sec" onclick="copyOut()">Скопировать</button>
+    <button type="button" class="sec" onclick="clearOut()">Очистить</button>
+  </div>
+
+  <textarea id="out" readonly placeholder="Результат появится здесь..."></textarea>
+
+  <div class="foot">
+    <span>© 2026 Slido James Max • With Google AI</span>
+    <span>CRC-CHK: 0x0032 // NEXT_PTR: 0x0033…</span>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
